@@ -1,5 +1,4 @@
-# Generated from cmsis-ai/ML.clayer.yml — ExecuTorch Zephyr module
-name: executorch-ml
+name: executorch
 build:
   cmake: .
   kconfig: Kconfig

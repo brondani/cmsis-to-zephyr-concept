@@ -1,0 +1,8 @@
+project:
+
+  layers:
+    - layer: model1.clayer.yml
+    - layer: model2.clayer.yml
+    - layer: cmsis-dsp.clayer.yml
+    - layer: cmsis-nn.clayer.yml
+    - layer: executorch.clayer.yml

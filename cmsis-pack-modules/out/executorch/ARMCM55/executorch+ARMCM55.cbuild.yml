@@ -1,0 +1,867 @@
+build:
+  generated-by: csolution version 0.0.0+gb0e588ed
+  solution: ../../../executorch.csolution.yml
+  project: ../../../executorch.cproject.yml
+  context: executorch+ARMCM55
+  compiler: GCC
+  device: ARM::ARMCM55
+  device-pack: ARM::Cortex_DFP@1.1.0
+  device-books:
+    - name: https://developer.arm.com/documentation/101273
+      title: Cortex-M55 Processor Devices Generic Users Guide
+  processor:
+    dsp: on
+    fpu: dp
+    mve: fp
+    core: Cortex-M55
+  packs:
+    - pack: ARM::CMSIS-DSP@1.16.2
+      path: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2
+    - pack: ARM::CMSIS-NN@7.0.0
+      path: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0
+    - pack: ARM::Cortex_DFP@1.1.0
+      path: ${CMSIS_PACK_ROOT}/ARM/Cortex_DFP/1.1.0
+    - pack: PyTorch::ExecuTorch@1.1.0-rc1-build.12
+      path: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12
+  define:
+    - ET_LOG_ENABLED: 0
+    - ARMCM55
+    - _RTE_
+  define-asm:
+    - ARMCM55
+    - _RTE_
+  add-path:
+    - ../../../RTE/_ARMCM55
+    - ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Include
+    - ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/PrivateInclude
+    - ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Include
+    - ${CMSIS_PACK_ROOT}/ARM/Cortex_DFP/1.1.0/Device/ARMCM55/Include
+    - ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/include
+  add-path-asm:
+    - ../../../RTE/_ARMCM55
+    - ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Include
+    - ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/PrivateInclude
+    - ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Include
+    - ${CMSIS_PACK_ROOT}/ARM/Cortex_DFP/1.1.0/Device/ARMCM55/Include
+    - ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/include
+  output-dirs:
+    intdir: ../../../tmp
+    outdir: .
+    rtedir: ../../../RTE
+  output:
+    - type: elf
+      file: executorch.elf
+    - type: comp-db
+      file: compile_commands.json
+    - type: comp-db
+      file: compile_macros.h
+  components:
+    - component: ARM::CMSIS:DSP&Source@1.16.2
+      condition: CMSISCORE
+      from-pack: ARM::CMSIS-DSP@1.16.2
+      selected-by: CMSIS:DSP&Source
+      files:
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Documentation/html/index.html
+          category: doc
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Include
+          category: include
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Include/arm_common_tables.h
+          category: header
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Include/arm_common_tables_f16.h
+          category: header
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Include/arm_const_structs.h
+          category: header
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Include/arm_const_structs_f16.h
+          category: header
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Include/arm_math.h
+          category: header
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Include/arm_math_f16.h
+          category: header
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/PrivateInclude
+          category: include
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Source/BasicMathFunctions/BasicMathFunctions.c
+          category: source
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Source/BasicMathFunctions/BasicMathFunctionsF16.c
+          category: source
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Source/BayesFunctions/BayesFunctions.c
+          category: source
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Source/BayesFunctions/BayesFunctionsF16.c
+          category: source
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Source/CommonTables/CommonTables.c
+          category: source
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Source/CommonTables/CommonTablesF16.c
+          category: source
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Source/ComplexMathFunctions/ComplexMathFunctions.c
+          category: source
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Source/ComplexMathFunctions/ComplexMathFunctionsF16.c
+          category: source
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Source/ControllerFunctions/ControllerFunctions.c
+          category: source
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Source/DistanceFunctions/DistanceFunctions.c
+          category: source
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Source/DistanceFunctions/DistanceFunctionsF16.c
+          category: source
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Source/FastMathFunctions/FastMathFunctions.c
+          category: source
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Source/FastMathFunctions/FastMathFunctionsF16.c
+          category: source
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Source/FilteringFunctions/FilteringFunctions.c
+          category: source
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Source/FilteringFunctions/FilteringFunctionsF16.c
+          category: source
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Source/InterpolationFunctions/InterpolationFunctions.c
+          category: source
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Source/InterpolationFunctions/InterpolationFunctionsF16.c
+          category: source
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Source/MatrixFunctions/MatrixFunctions.c
+          category: source
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Source/MatrixFunctions/MatrixFunctionsF16.c
+          category: source
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Source/QuaternionMathFunctions/QuaternionMathFunctions.c
+          category: source
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Source/SVMFunctions/SVMFunctions.c
+          category: source
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Source/SVMFunctions/SVMFunctionsF16.c
+          category: source
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Source/StatisticsFunctions/StatisticsFunctions.c
+          category: source
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Source/StatisticsFunctions/StatisticsFunctionsF16.c
+          category: source
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Source/SupportFunctions/SupportFunctions.c
+          category: source
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Source/SupportFunctions/SupportFunctionsF16.c
+          category: source
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Source/TransformFunctions/TransformFunctions.c
+          category: source
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Source/TransformFunctions/TransformFunctionsF16.c
+          category: source
+          version: 1.16.2
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-DSP/1.16.2/Source/WindowFunctions/WindowFunctions.c
+          category: source
+          version: 1.16.2
+    - component: ARM::CMSIS:NN Lib@7.0.0
+      condition: CMSIS-NN
+      from-pack: ARM::CMSIS-NN@7.0.0
+      selected-by: CMSIS:NN Lib
+      files:
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Documentation/html/index.html
+          category: doc
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Include/arm_nn_math_types.h
+          category: header
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Include/arm_nn_tables.h
+          category: header
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Include/arm_nn_types.h
+          category: header
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Include/arm_nnfunctions.h
+          category: header
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Include/arm_nnsupportfunctions.h
+          category: header
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ActivationFunctions/arm_nn_activation_s16.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ActivationFunctions/arm_relu6_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ActivationFunctions/arm_relu_q15.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ActivationFunctions/arm_relu_q7.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/BasicMathFunctions/arm_elementwise_add_s16.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/BasicMathFunctions/arm_elementwise_add_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/BasicMathFunctions/arm_elementwise_mul_acc_s16.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/BasicMathFunctions/arm_elementwise_mul_s16.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/BasicMathFunctions/arm_elementwise_mul_s16_batch_offset.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/BasicMathFunctions/arm_elementwise_mul_s16_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/BasicMathFunctions/arm_elementwise_mul_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/BasicMathFunctions/arm_maximum_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/BasicMathFunctions/arm_minimum_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConcatenationFunctions/arm_concatenation_s8_w.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConcatenationFunctions/arm_concatenation_s8_x.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConcatenationFunctions/arm_concatenation_s8_y.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConcatenationFunctions/arm_concatenation_s8_z.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_convolve_1_x_n_s4.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_convolve_1_x_n_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_convolve_1x1_s4.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_convolve_1x1_s4_fast.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_convolve_1x1_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_convolve_1x1_s8_fast.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_convolve_even_s4.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_convolve_get_buffer_sizes_s16.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_convolve_get_buffer_sizes_s4.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_convolve_get_buffer_sizes_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_convolve_s16.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_convolve_s4.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_convolve_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_convolve_wrapper_s16.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_convolve_wrapper_s4.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_convolve_wrapper_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_depthwise_conv_3x3_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_depthwise_conv_fast_s16.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_depthwise_conv_get_buffer_sizes_s16.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_depthwise_conv_get_buffer_sizes_s4.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_depthwise_conv_get_buffer_sizes_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_depthwise_conv_s16.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_depthwise_conv_s4.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_depthwise_conv_s4_opt.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_depthwise_conv_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_depthwise_conv_s8_opt.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_depthwise_conv_wrapper_s16.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_depthwise_conv_wrapper_s4.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_depthwise_conv_wrapper_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_nn_depthwise_conv_s8_core.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_nn_mat_mult_kernel_row_offset_s8_s16.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_nn_mat_mult_kernel_s16.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_nn_mat_mult_kernel_s4_s16.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_nn_mat_mult_kernel_s8_s16.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_nn_mat_mult_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_transpose_conv_get_buffer_sizes_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_transpose_conv_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ConvolutionFunctions/arm_transpose_conv_wrapper_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/FullyConnectedFunctions/arm_batch_matmul_s16.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/FullyConnectedFunctions/arm_batch_matmul_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/FullyConnectedFunctions/arm_fully_connected_get_buffer_sizes_s16.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/FullyConnectedFunctions/arm_fully_connected_get_buffer_sizes_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/FullyConnectedFunctions/arm_fully_connected_per_channel_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/FullyConnectedFunctions/arm_fully_connected_s16.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/FullyConnectedFunctions/arm_fully_connected_s4.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/FullyConnectedFunctions/arm_fully_connected_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/FullyConnectedFunctions/arm_fully_connected_wrapper_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/FullyConnectedFunctions/arm_vector_sum_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/FullyConnectedFunctions/arm_vector_sum_s8_s64.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/LSTMFunctions/arm_lstm_unidirectional_s16.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/LSTMFunctions/arm_lstm_unidirectional_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/NNSupportFunctions/arm_nn_depthwise_conv_nt_t_padded_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/NNSupportFunctions/arm_nn_depthwise_conv_nt_t_s16.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/NNSupportFunctions/arm_nn_depthwise_conv_nt_t_s4.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/NNSupportFunctions/arm_nn_depthwise_conv_nt_t_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/NNSupportFunctions/arm_nn_lstm_calculate_gate_s16.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/NNSupportFunctions/arm_nn_lstm_calculate_gate_s8_s16.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/NNSupportFunctions/arm_nn_lstm_step_s16.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/NNSupportFunctions/arm_nn_lstm_step_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/NNSupportFunctions/arm_nn_mat_mul_core_1x_s4.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/NNSupportFunctions/arm_nn_mat_mul_core_1x_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/NNSupportFunctions/arm_nn_mat_mul_core_4x_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/NNSupportFunctions/arm_nn_mat_mult_nt_interleaved_t_even_s4.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/NNSupportFunctions/arm_nn_mat_mult_nt_t_s16.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/NNSupportFunctions/arm_nn_mat_mult_nt_t_s4.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/NNSupportFunctions/arm_nn_mat_mult_nt_t_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/NNSupportFunctions/arm_nn_mat_mult_nt_t_s8_s32.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/NNSupportFunctions/arm_nn_transpose_conv_row_s8_s32.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/NNSupportFunctions/arm_nn_vec_mat_mul_result_acc_s16.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/NNSupportFunctions/arm_nn_vec_mat_mul_result_acc_s8_s16.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/NNSupportFunctions/arm_nn_vec_mat_mult_t_per_ch_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/NNSupportFunctions/arm_nn_vec_mat_mult_t_s16.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/NNSupportFunctions/arm_nn_vec_mat_mult_t_s16_s16.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/NNSupportFunctions/arm_nn_vec_mat_mult_t_s4.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/NNSupportFunctions/arm_nn_vec_mat_mult_t_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/NNSupportFunctions/arm_nn_vec_mat_mult_t_svdf_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/NNSupportFunctions/arm_nntables.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/NNSupportFunctions/arm_q7_to_q15_with_offset.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/NNSupportFunctions/arm_s8_to_s16_unordered_with_offset.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/PadFunctions/arm_pad_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/PoolingFunctions/arm_avgpool_get_buffer_sizes_s16.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/PoolingFunctions/arm_avgpool_get_buffer_sizes_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/PoolingFunctions/arm_avgpool_s16.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/PoolingFunctions/arm_avgpool_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/PoolingFunctions/arm_max_pool_s16.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/PoolingFunctions/arm_max_pool_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/ReshapeFunctions/arm_reshape_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/SVDFunctions/arm_svdf_get_buffer_sizes_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/SVDFunctions/arm_svdf_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/SVDFunctions/arm_svdf_state_s16_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/SoftmaxFunctions/arm_nn_softmax_common_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/SoftmaxFunctions/arm_softmax_s16.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/SoftmaxFunctions/arm_softmax_s8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/SoftmaxFunctions/arm_softmax_s8_s16.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/SoftmaxFunctions/arm_softmax_u8.c
+          category: source
+          version: 7.0.0
+        - file: ${CMSIS_PACK_ROOT}/ARM/CMSIS-NN/7.0.0/Source/TransposeFunctions/arm_transpose_s8.c
+          category: source
+          version: 7.0.0
+    - component: PyTorch::Machine Learning:ExecuTorch:Backend CortexM@1.1.0-rc1-build.12
+      condition: CMSIS-NN
+      from-pack: PyTorch::ExecuTorch@1.1.0-rc1-build.12
+      selected-by: Machine Learning:ExecuTorch:Backend CortexM
+      files:
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/backends/cortex_m/ops/op_dequantize_per_tensor.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/backends/cortex_m/ops/op_maximum.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/backends/cortex_m/ops/op_minimum.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/backends/cortex_m/ops/op_quantize_per_tensor.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/backends/cortex_m/ops/op_quantized_add.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/backends/cortex_m/ops/op_quantized_avg_pool2d.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/backends/cortex_m/ops/op_quantized_conv2d.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/backends/cortex_m/ops/op_quantized_depthwise_conv2d.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/backends/cortex_m/ops/op_quantized_linear.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/backends/cortex_m/ops/op_quantized_mul.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/backends/cortex_m/ops/op_softmax.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/backends/cortex_m/ops/op_transpose.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/backends/cortex_m/test/op_dequantize_per_tensor_test.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/backends/cortex_m/test/op_quantize_per_tensor_test.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+    - component: PyTorch::Machine Learning:ExecuTorch:Backend EthosU@1.1.0-rc1-build.12
+      condition: Ethos-U
+      from-pack: PyTorch::ExecuTorch@1.1.0-rc1-build.12
+      selected-by: Machine Learning:ExecuTorch:Backend EthosU
+      files:
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/backends/arm/runtime/EthosUBackend.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/backends/arm/runtime/VelaBinStream.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+    - component: PyTorch::Machine Learning:ExecuTorch:Kernel Registration@1.1.0-rc1-build.12
+      condition: Kernel Utils
+      from-pack: PyTorch::ExecuTorch@1.1.0-rc1-build.12
+      selected-by: Machine Learning:ExecuTorch:Kernel Registration
+      files:
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/registration/RegisterAllKernels.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+    - component: PyTorch::Machine Learning:ExecuTorch:Kernel Utils@1.1.0-rc1-build.12
+      condition: Runtime
+      from-pack: PyTorch::ExecuTorch@1.1.0-rc1-build.12
+      selected-by: Machine Learning:ExecuTorch:Kernel Utils
+      files:
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/kernels/portable/cpu/util/activation_ops_util.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/kernels/portable/cpu/util/advanced_index_util.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/kernels/portable/cpu/util/arange_util.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/kernels/portable/cpu/util/broadcast_util.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/kernels/portable/cpu/util/copy_ops_util.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/kernels/portable/cpu/util/delinearize_index.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/kernels/portable/cpu/util/distance_util.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/kernels/portable/cpu/util/dtype_util.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/kernels/portable/cpu/util/grid_sampler_2d_util.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/kernels/portable/cpu/util/index_util.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/kernels/portable/cpu/util/kernel_ops_util.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/kernels/portable/cpu/util/matmul_ops_util.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/kernels/portable/cpu/util/normalization_ops_util.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/kernels/portable/cpu/util/padding_util.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/kernels/portable/cpu/util/reduce_util.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/kernels/portable/cpu/util/repeat_util.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/kernels/portable/cpu/util/select_copy_util.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/kernels/portable/cpu/util/slice_util.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/kernels/portable/cpu/util/stack_util.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/kernels/portable/cpu/util/upsample_util.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+    - component: PyTorch::Machine Learning:ExecuTorch:Operators Portable add@1.1.0-rc1-build.12
+      condition: op_portable_add
+      from-pack: PyTorch::ExecuTorch@1.1.0-rc1-build.12
+      selected-by: Machine Learning:ExecuTorch:Operators Portable add
+      files:
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/kernels/portable/cpu/op_add.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+    - component: PyTorch::Machine Learning:ExecuTorch:Operators Portable exp@1.1.0-rc1-build.12
+      condition: op_portable_exp
+      from-pack: PyTorch::ExecuTorch@1.1.0-rc1-build.12
+      selected-by: Machine Learning:ExecuTorch:Operators Portable exp
+      files:
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/kernels/portable/cpu/op_exp.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+    - component: PyTorch::Machine Learning:ExecuTorch:Operators Portable mul@1.1.0-rc1-build.12
+      condition: op_portable_mul
+      from-pack: PyTorch::ExecuTorch@1.1.0-rc1-build.12
+      selected-by: Machine Learning:ExecuTorch:Operators Portable mul
+      files:
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/kernels/portable/cpu/op_mul.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+    - component: PyTorch::Machine Learning:ExecuTorch:Operators Portable reciprocal@1.1.0-rc1-build.12
+      condition: op_portable_reciprocal
+      from-pack: PyTorch::ExecuTorch@1.1.0-rc1-build.12
+      selected-by: Machine Learning:ExecuTorch:Operators Portable reciprocal
+      files:
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/kernels/portable/cpu/op_reciprocal.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+    - component: PyTorch::Machine Learning:ExecuTorch:Operators Portable sigmoid@1.1.0-rc1-build.12
+      condition: op_portable_sigmoid
+      from-pack: PyTorch::ExecuTorch@1.1.0-rc1-build.12
+      selected-by: Machine Learning:ExecuTorch:Operators Portable sigmoid
+      files:
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/kernels/portable/cpu/op_sigmoid.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+    - component: PyTorch::Machine Learning:ExecuTorch:Operators Portable sum@1.1.0-rc1-build.12
+      condition: op_portable_sum
+      from-pack: PyTorch::ExecuTorch@1.1.0-rc1-build.12
+      selected-by: Machine Learning:ExecuTorch:Operators Portable sum
+      files:
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/kernels/portable/cpu/op_sum.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+    - component: PyTorch::Machine Learning:ExecuTorch:Operators Portable unsqueeze_copy@1.1.0-rc1-build.12
+      condition: op_portable_unsqueeze_copy
+      from-pack: PyTorch::ExecuTorch@1.1.0-rc1-build.12
+      selected-by: Machine Learning:ExecuTorch:Operators Portable unsqueeze_copy
+      files:
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/kernels/portable/cpu/op_unsqueeze_copy.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+    - component: PyTorch::Machine Learning:ExecuTorch:Operators Quantized dequantize@1.1.0-rc1-build.12
+      condition: op_quantized_dequantize
+      from-pack: PyTorch::ExecuTorch@1.1.0-rc1-build.12
+      selected-by: Machine Learning:ExecuTorch:Operators Quantized dequantize
+      files:
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/kernels/quantized/cpu/op_dequantize.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+    - component: PyTorch::Machine Learning:ExecuTorch:Operators Quantized quantize@1.1.0-rc1-build.12
+      condition: op_quantized_quantize
+      from-pack: PyTorch::ExecuTorch@1.1.0-rc1-build.12
+      selected-by: Machine Learning:ExecuTorch:Operators Quantized quantize
+      files:
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/kernels/quantized/cpu/op_quantize.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+    - component: PyTorch::Machine Learning:ExecuTorch:Platform Bare-Metal@1.1.0-rc1-build.12
+      condition: Runtime
+      from-pack: PyTorch::ExecuTorch@1.1.0-rc1-build.12
+      selected-by: Machine Learning:ExecuTorch:Platform Bare-Metal
+      files:
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/stubs/posix_stub.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+    - component: PyTorch::Machine Learning:ExecuTorch:Runtime@1.1.0-rc1-build.12
+      condition: Cortex-M
+      from-pack: PyTorch::ExecuTorch@1.1.0-rc1-build.12
+      selected-by: Machine Learning:ExecuTorch:Runtime
+      files:
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/include
+          category: include
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/runtime/backend/interface.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/runtime/core/evalue.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/runtime/core/exec_aten/util/tensor_shape_to_c_string.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/runtime/core/exec_aten/util/tensor_util_portable.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/runtime/core/portable_type/tensor_impl.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/runtime/core/tag.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/runtime/core/tensor_layout.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/runtime/executor/method.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/runtime/executor/method_meta.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/runtime/executor/program.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/runtime/executor/pte_data_map.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/runtime/executor/tensor_parser_exec_aten.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/runtime/executor/tensor_parser_portable.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/runtime/kernel/operator_registry.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/runtime/platform/abort.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/runtime/platform/default/minimal.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/runtime/platform/log.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/runtime/platform/platform.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/runtime/platform/profiler.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/runtime/platform/runtime.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/schema/extended_header.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+    - component: PyTorch::Machine Learning:ExecuTorch:Stubs RandomOps@1.1.0-rc1-build.12
+      condition: Runtime
+      from-pack: PyTorch::ExecuTorch@1.1.0-rc1-build.12
+      selected-by: Machine Learning:ExecuTorch:Stubs RandomOps
+      files:
+        - file: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/src/stubs/random_ops_stubs.cpp
+          category: sourceCpp
+          version: 1.1.0-rc1-build.12
+  linker:
+    script: ../../../RTE/Device/ARMCM55/gcc_linker_script.ld.src
+    regions: ../../../RTE/Device/ARMCM55/regions_ARMCM55.h
+  constructed-files:
+    - file: ../../../RTE/_ARMCM55/Pre_Include_Global.h
+      category: preIncludeGlobal
+    - file: ../../../RTE/_ARMCM55/RTE_Components.h
+      category: header
+  licenses:
+    - license: <unknown>
+      license-agreement: ../../../../../../packs/PyTorch.ExecuTorch.1.1.0-rc1-build.12/LICENSE
+      packs:
+        - pack: PyTorch::ExecuTorch@1.1.0-rc1-build.12
+      components:
+        - component: PyTorch::Machine Learning:ExecuTorch:Backend CortexM@1.1.0-rc1-build.12
+        - component: PyTorch::Machine Learning:ExecuTorch:Backend EthosU@1.1.0-rc1-build.12
+        - component: PyTorch::Machine Learning:ExecuTorch:Kernel Registration@1.1.0-rc1-build.12
+        - component: PyTorch::Machine Learning:ExecuTorch:Kernel Utils@1.1.0-rc1-build.12
+        - component: PyTorch::Machine Learning:ExecuTorch:Operators Portable add@1.1.0-rc1-build.12
+        - component: PyTorch::Machine Learning:ExecuTorch:Operators Portable exp@1.1.0-rc1-build.12
+        - component: PyTorch::Machine Learning:ExecuTorch:Operators Portable mul@1.1.0-rc1-build.12
+        - component: PyTorch::Machine Learning:ExecuTorch:Operators Portable reciprocal@1.1.0-rc1-build.12
+        - component: PyTorch::Machine Learning:ExecuTorch:Operators Portable sigmoid@1.1.0-rc1-build.12
+        - component: PyTorch::Machine Learning:ExecuTorch:Operators Portable sum@1.1.0-rc1-build.12
+        - component: PyTorch::Machine Learning:ExecuTorch:Operators Portable unsqueeze_copy@1.1.0-rc1-build.12
+        - component: PyTorch::Machine Learning:ExecuTorch:Operators Quantized dequantize@1.1.0-rc1-build.12
+        - component: PyTorch::Machine Learning:ExecuTorch:Operators Quantized quantize@1.1.0-rc1-build.12
+        - component: PyTorch::Machine Learning:ExecuTorch:Platform Bare-Metal@1.1.0-rc1-build.12
+        - component: PyTorch::Machine Learning:ExecuTorch:Runtime@1.1.0-rc1-build.12
+        - component: PyTorch::Machine Learning:ExecuTorch:Stubs RandomOps@1.1.0-rc1-build.12
+    - license: Apache-2.0
+      packs:
+        - pack: ARM::CMSIS-DSP@1.16.2
+        - pack: ARM::CMSIS-NN@7.0.0
+        - pack: ARM::Cortex_DFP@1.1.0
+      components:
+        - component: ARM::CMSIS:DSP&Source@1.16.2
+        - component: ARM::CMSIS:NN Lib@7.0.0

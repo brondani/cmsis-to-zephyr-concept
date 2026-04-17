@@ -1,0 +1,13 @@
+solution:
+
+  compiler: GCC
+
+  packs:
+    - pack: ARM::Cortex_DFP
+
+  target-types:
+    - type: ARMCM55
+      device: ARMCM55
+
+  projects:
+    - project: executorch.cproject.yml

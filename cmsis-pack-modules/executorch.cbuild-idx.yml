@@ -1,0 +1,30 @@
+build-idx:
+  generated-by: csolution version 0.0.0+gb0e588ed
+  csolution: executorch.csolution.yml
+  tmpdir: tmp
+  cprojects:
+    - cproject: executorch.cproject.yml
+      clayers:
+        - clayer: model1.clayer.yml
+        - clayer: model2.clayer.yml
+        - clayer: cmsis-dsp.clayer.yml
+        - clayer: cmsis-nn.clayer.yml
+        - clayer: executorch.clayer.yml
+  cbuilds:
+    - cbuild: out/executorch/ARMCM55/executorch+ARMCM55.cbuild.yml
+      project: executorch
+      configuration: +ARMCM55
+      clayers:
+        - clayer: cmsis-dsp.clayer.yml
+        - clayer: cmsis-nn.clayer.yml
+        - clayer: executorch.clayer.yml
+        - clayer: model1.clayer.yml
+        - clayer: model2.clayer.yml
+      messages:
+        warnings:
+          - "ignoring conflict: component 'Machine Learning:ExecuTorch:Operators Quantized dequantize' is listed multiple times"
+          - "ignoring conflict: component 'Machine Learning:ExecuTorch:Operators Quantized quantize' is listed multiple times"
+          - "executorch.cproject.yml - dependency validation for context 'executorch+ARMCM55' failed:\nMISSING ARM::CMSIS:DSP&Source@1.16.2\n  require CMSIS:CORE\nMISSING PyTorch::Machine Learning:ExecuTorch:Backend EthosU@1.1.0-rc1-build.12\n  require Machine Learning:NPU Support:Ethos-U Driver"
+        info:
+          - executorch.cbuild-pack.yml - file is already up-to-date
+          - executorch+ARMCM55.cbuild.yml - file generated successfully

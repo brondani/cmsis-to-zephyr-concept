@@ -1,5 +1,3 @@
-# Generated from cmsis-ai/ML.clayer.yml — ExecuTorch Zephyr module
-
-if(CONFIG_CMSIS_EXECUTORCH_ML)
+if(CONFIG_CMSIS_CMSIS_DSP OR CONFIG_CMSIS_CMSIS_NN OR CONFIG_CMSIS_EXECUTORCH OR CONFIG_CMSIS_MODEL1 OR CONFIG_CMSIS_MODEL2)
   include(${CMAKE_CURRENT_LIST_DIR}/sources.cmake)
 endif()
