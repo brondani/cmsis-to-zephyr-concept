@@ -4,7 +4,7 @@ layer:
 
   packs:
     - pack: ARM::CMSIS-NN
-      path: ../../modules/lib/cmsis-nn
+      #path: ../../modules/lib/cmsis-nn
 
   components:
     - component: CMSIS:NN Lib

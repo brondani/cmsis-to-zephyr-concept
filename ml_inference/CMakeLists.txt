@@ -7,8 +7,6 @@ cmake_minimum_required(VERSION 3.20.0)
 # cmsis-ai/ML.clayer.yml. Sources reference files in the ExecuTorch pack.
 list(APPEND ZEPHYR_EXTRA_MODULES
   ${CMAKE_CURRENT_SOURCE_DIR}/../cmsis-pack-modules/executorch
-  ${CMAKE_CURRENT_SOURCE_DIR}/../cmsis-pack-modules/model1
-  ${CMAKE_CURRENT_SOURCE_DIR}/../cmsis-pack-modules/model2
 )
 
 find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})

@@ -1,60 +1,191 @@
-# Generated from cmsis-ai/ML.clayer.yml — ExecuTorch Zephyr module
-
-menuconfig CMSIS_EXECUTORCH_ML
-    bool "ExecuTorch ML framework (CMSIS-Pack)"
+menuconfig CMSIS_CMSIS_DSP
+    bool "cmsis-dsp (CMSIS-Pack)"
     depends on CPP && STD_CPP17
-    help
-      ExecuTorch runtime and backends resolved from CMSIS-Packs.
-      Source: executorch/executorch.clayer.yml
-
-if CMSIS_EXECUTORCH_ML
-
-config CMSIS_EXECUTORCH_RUNTIME
-    bool "ExecuTorch core runtime"
     default y
     help
-      ExecuTorch PyTorch Edge Runtime for on-device inference.
+        CMSIS-DSP is an optimized DSP library for Arm Cortex-M and Cortex-A processors, providing math, filtering, matrix, statistics, transform, and other signal-processing functions.
+        Source: cmsis-dsp.clayer.yml
 
-config CMSIS_EXECUTORCH_KERNEL_UTILS
-    bool "ExecuTorch kernel utility functions"
+if CMSIS_CMSIS_DSP
+
+config CMSIS_CMSIS_DSP_ARM_CMSIS_DSP_SOURCE
+    bool "ARM::CMSIS:DSP&Source"
     default y
     help
-      Portable kernel utility helpers (broadcast, copy, etc.).
+      Component: ARM::CMSIS:DSP&Source@1.16.2
 
-config CMSIS_EXECUTORCH_KERNEL_REGISTRATION
-    bool "ExecuTorch kernel registration (all portable kernels)"
+endif # CMSIS_CMSIS_DSP
+
+menuconfig CMSIS_CMSIS_NN
+    bool "cmsis-nn (CMSIS-Pack)"
+    depends on CPP && STD_CPP17
     default y
     help
-      Registers all portable operator kernels with the ExecuTorch runtime.
+        CMSIS-NN is an optimized neural network library for Arm Cortex-M processors, providing efficient implementations of common NN operators.
+        Source: cmsis-nn.clayer.yml
 
-config CMSIS_EXECUTORCH_BACKEND_ETHOSU
-    bool "Ethos-U NPU backend"
+if CMSIS_CMSIS_NN
+
+config CMSIS_CMSIS_NN_ARM_CMSIS_NN_LIB
+    bool "ARM::CMSIS:NN Lib"
     default y
     help
-      Hardware acceleration backend for Arm Ethos-U55/U65 NPU.
+      Component: ARM::CMSIS:NN Lib@7.0.0
 
-config CMSIS_EXECUTORCH_PLATFORM_BARE_METAL
-    bool "Bare-metal platform stubs"
+endif # CMSIS_CMSIS_NN
+
+menuconfig CMSIS_EXECUTORCH
+    bool "executorch (CMSIS-Pack)"
+    depends on CPP && STD_CPP17
     default y
     help
-      POSIX stubs for bare-metal targets without an OS layer.
+        ExecuTorch is a high-performance inference engine for microcontrollers, designed to run PyTorch models on resource-constrained devices.
+        Source: executorch.clayer.yml
 
-config CMSIS_EXECUTORCH_STUBS_RANDOM
-    bool "Random operation stubs"
+if CMSIS_EXECUTORCH
+
+config CMSIS_EXECUTORCH_PYTORCH_MACHINE_LEARNING_EXECUTORCH_RUNTIME
+    bool "PyTorch::Machine Learning:ExecuTorch:Runtime"
     default y
     help
-      Stubs for rand/randn on platforms without std::random_device.
+      Component: PyTorch::Machine Learning:ExecuTorch:Runtime@1.1.0-rc1-build.12
 
-config CMSIS_EXECUTORCH_OPS_QUANTIZED
-    bool "Quantized operators (quantize/dequantize)"
+config CMSIS_EXECUTORCH_PYTORCH_MACHINE_LEARNING_EXECUTORCH_KERNEL_UTILS
+    bool "PyTorch::Machine Learning:ExecuTorch:Kernel Utils"
     default y
     help
-      Quantize and dequantize operators used by quantized models.
+      Component: PyTorch::Machine Learning:ExecuTorch:Kernel Utils@1.1.0-rc1-build.12
 
-config CMSIS_EXECUTORCH_BACKEND_CORTEXM
-    bool "Cortex-M backend (CMSIS-NN optimized)"
+config CMSIS_EXECUTORCH_PYTORCH_MACHINE_LEARNING_EXECUTORCH_KERNEL_REGISTRATION
+    bool "PyTorch::Machine Learning:ExecuTorch:Kernel Registration"
     default y
     help
-      CMSIS-NN optimized operator implementations for Cortex-M.
+      Component: PyTorch::Machine Learning:ExecuTorch:Kernel Registration@1.1.0-rc1-build.12
 
-endif # CMSIS_EXECUTORCH_ML
+config CMSIS_EXECUTORCH_PYTORCH_MACHINE_LEARNING_EXECUTORCH_BACKEND_ETHOSU
+    bool "PyTorch::Machine Learning:ExecuTorch:Backend EthosU"
+    default y
+    help
+      Component: PyTorch::Machine Learning:ExecuTorch:Backend EthosU@1.1.0-rc1-build.12
+
+config CMSIS_EXECUTORCH_PYTORCH_MACHINE_LEARNING_EXECUTORCH_PLATFORM_BARE_METAL
+    bool "PyTorch::Machine Learning:ExecuTorch:Platform Bare-Metal"
+    default y
+    help
+      Component: PyTorch::Machine Learning:ExecuTorch:Platform Bare-Metal@1.1.0-rc1-build.12
+
+config CMSIS_EXECUTORCH_PYTORCH_MACHINE_LEARNING_EXECUTORCH_STUBS_RANDOMOPS
+    bool "PyTorch::Machine Learning:ExecuTorch:Stubs RandomOps"
+    default y
+    help
+      Component: PyTorch::Machine Learning:ExecuTorch:Stubs RandomOps@1.1.0-rc1-build.12
+
+config CMSIS_EXECUTORCH_PYTORCH_MACHINE_LEARNING_EXECUTORCH_OPERATORS_QUANTIZED_QUANTIZE
+    bool "PyTorch::Machine Learning:ExecuTorch:Operators Quantized quantize"
+    default y
+    help
+      Component: PyTorch::Machine Learning:ExecuTorch:Operators Quantized quantize@1.1.0-rc1-build.12
+
+config CMSIS_EXECUTORCH_PYTORCH_MACHINE_LEARNING_EXECUTORCH_OPERATORS_QUANTIZED_DEQUANTIZE
+    bool "PyTorch::Machine Learning:ExecuTorch:Operators Quantized dequantize"
+    default y
+    help
+      Component: PyTorch::Machine Learning:ExecuTorch:Operators Quantized dequantize@1.1.0-rc1-build.12
+
+config CMSIS_EXECUTORCH_PYTORCH_MACHINE_LEARNING_EXECUTORCH_BACKEND_CORTEXM
+    bool "PyTorch::Machine Learning:ExecuTorch:Backend CortexM"
+    default y
+    help
+      Component: PyTorch::Machine Learning:ExecuTorch:Backend CortexM@1.1.0-rc1-build.12
+
+endif # CMSIS_EXECUTORCH
+
+menuconfig CMSIS_MODEL1
+    bool "model1 (CMSIS-Pack)"
+    depends on CPP && STD_CPP17
+    default y
+    help
+        Model 1 — a pre-trained model blob requiring quantized operators.
+        Source: model1.clayer.yml
+
+if CMSIS_MODEL1
+
+config CMSIS_MODEL1_PYTORCH_MACHINE_LEARNING_EXECUTORCH_OPERATORS_QUANTIZED_DEQUANTIZE
+    bool "PyTorch::Machine Learning:ExecuTorch:Operators Quantized dequantize"
+    default y
+    help
+      Component: PyTorch::Machine Learning:ExecuTorch:Operators Quantized dequantize@1.1.0-rc1-build.12
+
+config CMSIS_MODEL1_PYTORCH_MACHINE_LEARNING_EXECUTORCH_OPERATORS_QUANTIZED_QUANTIZE
+    bool "PyTorch::Machine Learning:ExecuTorch:Operators Quantized quantize"
+    default y
+    help
+      Component: PyTorch::Machine Learning:ExecuTorch:Operators Quantized quantize@1.1.0-rc1-build.12
+
+endif # CMSIS_MODEL1
+
+menuconfig CMSIS_MODEL2
+    bool "model2 (CMSIS-Pack)"
+    depends on CPP && STD_CPP17
+    default y
+    help
+        Model 2 — a pre-trained model blob requiring portable and quantized operators.
+        Source: model2.clayer.yml
+
+if CMSIS_MODEL2
+
+config CMSIS_MODEL2_PYTORCH_MACHINE_LEARNING_EXECUTORCH_OPERATORS_PORTABLE_ADD
+    bool "PyTorch::Machine Learning:ExecuTorch:Operators Portable add"
+    default y
+    help
+      Component: PyTorch::Machine Learning:ExecuTorch:Operators Portable add@1.1.0-rc1-build.12
+
+config CMSIS_MODEL2_PYTORCH_MACHINE_LEARNING_EXECUTORCH_OPERATORS_PORTABLE_EXP
+    bool "PyTorch::Machine Learning:ExecuTorch:Operators Portable exp"
+    default y
+    help
+      Component: PyTorch::Machine Learning:ExecuTorch:Operators Portable exp@1.1.0-rc1-build.12
+
+config CMSIS_MODEL2_PYTORCH_MACHINE_LEARNING_EXECUTORCH_OPERATORS_PORTABLE_MUL
+    bool "PyTorch::Machine Learning:ExecuTorch:Operators Portable mul"
+    default y
+    help
+      Component: PyTorch::Machine Learning:ExecuTorch:Operators Portable mul@1.1.0-rc1-build.12
+
+config CMSIS_MODEL2_PYTORCH_MACHINE_LEARNING_EXECUTORCH_OPERATORS_PORTABLE_RECIPROCAL
+    bool "PyTorch::Machine Learning:ExecuTorch:Operators Portable reciprocal"
+    default y
+    help
+      Component: PyTorch::Machine Learning:ExecuTorch:Operators Portable reciprocal@1.1.0-rc1-build.12
+
+config CMSIS_MODEL2_PYTORCH_MACHINE_LEARNING_EXECUTORCH_OPERATORS_PORTABLE_SIGMOID
+    bool "PyTorch::Machine Learning:ExecuTorch:Operators Portable sigmoid"
+    default y
+    help
+      Component: PyTorch::Machine Learning:ExecuTorch:Operators Portable sigmoid@1.1.0-rc1-build.12
+
+config CMSIS_MODEL2_PYTORCH_MACHINE_LEARNING_EXECUTORCH_OPERATORS_PORTABLE_SUM
+    bool "PyTorch::Machine Learning:ExecuTorch:Operators Portable sum"
+    default y
+    help
+      Component: PyTorch::Machine Learning:ExecuTorch:Operators Portable sum@1.1.0-rc1-build.12
+
+config CMSIS_MODEL2_PYTORCH_MACHINE_LEARNING_EXECUTORCH_OPERATORS_PORTABLE_UNSQUEEZE_COPY
+    bool "PyTorch::Machine Learning:ExecuTorch:Operators Portable unsqueeze_copy"
+    default y
+    help
+      Component: PyTorch::Machine Learning:ExecuTorch:Operators Portable unsqueeze_copy@1.1.0-rc1-build.12
+
+config CMSIS_MODEL2_PYTORCH_MACHINE_LEARNING_EXECUTORCH_OPERATORS_QUANTIZED_DEQUANTIZE
+    bool "PyTorch::Machine Learning:ExecuTorch:Operators Quantized dequantize"
+    default y
+    help
+      Component: PyTorch::Machine Learning:ExecuTorch:Operators Quantized dequantize@1.1.0-rc1-build.12
+
+config CMSIS_MODEL2_PYTORCH_MACHINE_LEARNING_EXECUTORCH_OPERATORS_QUANTIZED_QUANTIZE
+    bool "PyTorch::Machine Learning:ExecuTorch:Operators Quantized quantize"
+    default y
+    help
+      Component: PyTorch::Machine Learning:ExecuTorch:Operators Quantized quantize@1.1.0-rc1-build.12
+
+endif # CMSIS_MODEL2

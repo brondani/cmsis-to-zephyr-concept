@@ -4,7 +4,7 @@ layer:
 
   packs:
     - pack: ARM::CMSIS-DSP
-      path: ../../modules/lib/cmsis-dsp
+      #path: ../../modules/lib/cmsis-dsp
 
   components:
-    - component: CMSIS:DSP:Source
+    - component: CMSIS:DSP&Source
